@@ -1,10 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: nginx-gateway
-
 resources:
-- ../base/
-
+- ../base
 patches:
 - path: certificate-patch.yaml
   target:
@@ -12,19 +10,7 @@ patches:
     version: v1
     kind: ExternalSecret
     name: duckdns-cert
-- path: hostname-patch.yaml
-  target:
-    group: gateway.networking.k8s.io
-    version: v1
-    kind: Gateway
-    name: gateway
-- path: test-listener-patch.yaml
-  target:
-    group: gateway.networking.k8s.io
-    version: v1
-    kind: Gateway
-    name: gateway
-- path: disable-http-patch.yaml
+- path: listeners-patch.yaml
   target:
     group: gateway.networking.k8s.io
     version: v1
