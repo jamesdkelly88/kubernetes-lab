@@ -1,4 +1,10 @@
 data "netbox_virtual_machines" "lookup" {
+  count      = local.type == "vm" ? 1 : 0
+  name_regex = local.name
+}
+
+data "netbox_devices" "lookup" {
+  count      = local.type == "device" ? 1 : 0
   name_regex = local.name
 }
 
