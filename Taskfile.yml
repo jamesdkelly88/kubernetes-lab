@@ -12,6 +12,7 @@ vars:
   RESET: "\e[0m"
   WHITE: "\e[37m"
   YELLOW: "\e[33m"
+  SPLITTER: "================================================================"
 
 tasks:
   # task generic
@@ -68,6 +69,26 @@ tasks:
       - test -f talosconfig/{{ .HOST }}
     requires:
       vars: [ HOST, FUNCTION ]
+    silent: true
+
+  tools:
+    cmds:
+    - echo "{{ .SPLITTER }}"
+    - docker --version || echo -e "{{ .RED }}docker not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - kubectl version --client || echo -e "{{ .RED }}kubectl not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - talosctl version --client || echo -e "{{ .RED }}talosctl not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - flux --version || echo -e "{{ .RED }}flux not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - helm version || echo -e "{{ .RED }}helm not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - terraform version || echo -e "{{ .RED }}terraform not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - tflint -v || echo -e "{{ .RED }}tflint not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    description: Check installed tools
     silent: true
 
   # config files
@@ -202,5 +223,54 @@ tasks:
       vars: [ HOST, VERSION ]
     silent: true
   
+  # docker
+  local-up:
+    aliases:
+    - docker-up
+    cmds:
+    - |
+      talosctl cluster create docker \
+      --workers 0 \
+      --config-patch @local/controlplane.patch.yaml \
+      --exposed-ports 80:80/tcp,443:443/tcp
 
+      NODE_IP=$(talosctl cluster show |
+        awk '$2 == "controlplane" {print $3; exit}')
+
+      if [ -z "$NODE_IP" ]; then
+        echo "Could not find control-plane IP"
+        exit 1
+      fi
+
+      talosctl config node "$NODE_IP"
+    desc: Create local Docker cluster
+    silent: true
+
+  local-down:
+    aliases:
+    - docker-down
+    cmds: 
+    - talosctl cluster destroy
+    - rm ~/.kube/config
+    - rm ~/.talos/config
+    desc: Destroy local Docker cluster
+    silent: true
   
+  local-bootstrap:
+    aliases:
+    - docker-bootstrap
+    cmds:
+    - kubectl create namespace external-secrets
+    - kubectl create secret --namespace external-secrets generic bitwarden-access-token --from-literal=token={{ .BW_K8S_TOKEN }}  
+    - helm repo add flux https://fluxcd-community.github.io/helm-charts
+    - helm install flux flux/flux2 --version 2.18.3  --namespace flux-system --create-namespace
+    - kubectl wait --for=condition=Available deployment --all -n flux-system --timeout=5m
+    - flux create source git github --url=https://github.com/jamesdkelly88/kubernetes-lab --branch talos --interval=1m --export | kubectl apply -f -
+    - flux create kustomization {{ .CLUSTER }} --source GitRepository/github --path="./cluster/{{ .CLUSTER }}" --prune=true --interval=10m --export | kubectl apply -f -
+    - flux get all
+    - kubectl wait -n flux-system gitrepository/github --for=condition=Ready --timeout=5m
+    - flux get all
+    desc: Setup local Docker cluster without Terraform
+    requires:
+      vars: [ BW_K8S_TOKEN, CLUSTER ]
+    silent: true
