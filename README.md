@@ -92,6 +92,22 @@ This is the code repository for the Kubernetes in my homelab. All clusters are d
 └── Taskfile.yml
 ```
 
+## Environment file
+
+### For Terraform
+
+```ini
+TF_TOKEN_app_terraform_io=<secret>
+BW_ORGANIZATION_ID=<guid>
+BW_ACCESS_TOKEN=<secret>
+```
+
+### For Docker
+
+```ini
+BW_K8S_TOKEN=<secret>
+```
+
 ## To use terraform
 ```sh
 export TF_WORKSPACE=xxxx
@@ -141,7 +157,6 @@ The example above performs a manual install of Flux if the terraform fails. This
 terraform import helm_release.flux flux-system/flux
 ```
 
-
 ### Upgrading
 
 - Check the [compatibility matrix](https://docs.siderolabs.com/talos/latest/getting-started/support-matrix)
@@ -164,3 +179,15 @@ talosctl upgrade-k8s --to 1.x.y
 - To reattach a Longhorn PV after it is released:
   - Update the PVC definition to include the `volumeName` in the spec
   - Edit the PV definition and remove `metadata/uid` and `spec/claimRef` - Headlamp has a good editor for this
+
+## Local cluster in Docker
+
+- make sure all tools are installed (`task tools`)
+- create the local cluster with talosctl and update node config (`task local-up`)
+- check that kubectl can connect (`kubectl get nodes`)
+- perform the bootstrapping that Terraform would do (`task local-bootstrap CLUSTER=<cluster>`)
+
+If DNS doesn't work, then check the kernel module `br_netfilter`:
+- `lsmod | grep br_netfilter`
+- `sudo modprobe br_netfilter`
+- `echo br_netfilter | sudo tee /etc/modules-load.d/br_netfilter.conf`
