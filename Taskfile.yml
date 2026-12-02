@@ -266,11 +266,11 @@ tasks:
     - helm install flux flux/flux2 --version 2.18.3  --namespace flux-system --create-namespace
     - kubectl wait --for=condition=Available deployment --all -n flux-system --timeout=5m
     - flux create source git github --url=https://github.com/jamesdkelly88/kubernetes-lab --branch talos --interval=1m --export | kubectl apply -f -
-    - flux create kustomization {{ .CLUSTER }} --source GitRepository/github --path="./cluster/{{ .CLUSTER }}" --prune=true --interval=10m --export | kubectl apply -f -
+    - flux create kustomization  local --source GitRepository/github --path="./cluster/local" --prune=true --interval=10m --export | kubectl apply -f -
     - flux get all
     - kubectl wait -n flux-system gitrepository/github --for=condition=Ready --timeout=5m
     - flux get all
     desc: Setup local Docker cluster without Terraform
     requires:
-      vars: [ BW_K8S_TOKEN, CLUSTER ]
+      vars: [ BW_K8S_TOKEN ]
     silent: true
