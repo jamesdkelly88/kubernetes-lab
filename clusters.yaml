@@ -3,8 +3,6 @@ clusters:
   dns: jklocal.duckdns.org
   apps:
   # - echo
-  - external-secrets
-  - external-secrets-store
   # - gateway
   # - gateway-api
   # - nginx-gateway-fabric
@@ -44,12 +42,12 @@ ports:
     protocol: TCP
     hostname: false
     tls: false
-# services:
-#   core:
-#   - cert-manager
-#   - cert-manager-ca
-#   - external-secrets
-#   - external-secrets-store
+services:
+  core:
+  - cert-manager
+  - cert-manager-ca
+  - external-secrets
+  - external-secrets-store
 #   - gateway-api
 #   - gateway
 #   - metallb
