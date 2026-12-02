@@ -2,7 +2,12 @@
 
 - [kubernetes-lab](#kubernetes-lab)
   - [Logical flow](#logical-flow)
+  - [Creating a new cluster](#creating-a-new-cluster)
+  - [Creating a new application or service (Example)](#creating-a-new-application-or-service-example)
   - [Structure](#structure)
+  - [Environment file](#environment-file)
+    - [For Terraform](#for-terraform)
+    - [For Docker](#for-docker)
   - [To use terraform](#to-use-terraform)
   - [To use flux cli](#to-use-flux-cli)
   - [To use kubectl](#to-use-kubectl)
@@ -11,6 +16,7 @@
     - [Upgrading](#upgrading)
   - [Useful commands](#useful-commands)
   - [Hints and Tips](#hints-and-tips)
+  - [Local cluster in Docker](#local-cluster-in-docker)
 
 
 This is the code repository for the Kubernetes in my homelab. All clusters are deployed as single nodes running Talos Linux using Terraform and FluxCD.
@@ -28,6 +34,28 @@ This is the code repository for the Kubernetes in my homelab. All clusters are d
 - Terraform is used to refresh secrets, change branch/cluster target and upgrade Flux
 
 <!-- TODO: can the Flux helm chart be included in the repo for self-updating? -->
+
+## Creating a new cluster
+
+- Update `clusters.yaml`:
+  - Add a new block to the list of clusters
+    - Name it after its environment
+    - Add a DNS name pattern without a leading `.`
+    - Include any apps or services
+    - Add any ports that need exposing
+  - Add any new ports to the port list
+- Run `.github/scripts/set-clusters.ps1`
+
+## Creating a new application or service (Example)
+
+- Create `template/example/base`
+- Define `kustomization.yaml` and required resources (1 per file)
+- If environment-specific changes are required, create `template/example/environment`
+- Define `kustomization.yaml` with any additional resources and patches (1 per file)
+- Run `.github/scripts/set-overlays.ps1`
+- Add to desired clusters in `clusters.yaml`
+- Run `.github/scripts/set-clusters.ps1`
+
 
 ## Structure
 
