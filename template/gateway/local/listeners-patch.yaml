@@ -7,7 +7,7 @@
     allowedRoutes:
       namespaces:
         from: All
-    hostname: '*.jkdev.duckdns.org'
+    hostname: '*.jklocal.duckdns.org'
 - op: add
   path: /spec/listeners/-
   value:
@@ -17,7 +17,7 @@
     allowedRoutes:
       namespaces:
         from: All
-    hostname: '*.jkdev.duckdns.org'
+    hostname: '*.jklocal.duckdns.org'
     tls:
       certificateRefs:
       - kind: Secret
