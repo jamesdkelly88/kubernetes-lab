@@ -16,7 +16,7 @@ foreach($c in $config.clusters)
   New-Item -ItemType Directory $gatewayDir -Force | Out-Null
 
   $listeners = @()
-  $zone = $config.zones."$($c.dns)"
+  $zone = $c.dns
 
   foreach($p in $c.ports)
   {
@@ -142,7 +142,7 @@ foreach($c in $config.clusters)
     resources = @()
   }
 
-  $services = ($c.apps + $config.services.core) | Sort-Object
+  $services = $c.apps | Sort-Object
 
   if("*" -in $services)
   {
@@ -155,11 +155,6 @@ foreach($c in $config.clusters)
     if(Test-Path (Join-Path -Path $templateDir -ChildPath $s,$c.name,"kustomization.yaml"))
     {
       $overlay = "${s}/$($c.name).yaml"
-    }
-    # Check for environment overlay
-    elseif(Test-Path (Join-Path -Path $templateDir -ChildPath $s,$c.dns,"kustomization.yaml"))
-    {
-      $overlay = "${s}/$($c.dns).yaml"
     }
     # Use base
     else
