@@ -32,3 +32,12 @@
     allowedRoutes:
       namespaces:
         from: All
+- op: add
+  path: /spec/listeners/-
+  value:
+    name: nodeport
+    port: 30001
+    protocol: TCP
+    allowedRoutes:
+      namespaces:
+        from: All

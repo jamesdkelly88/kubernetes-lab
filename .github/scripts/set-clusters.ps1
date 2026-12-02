@@ -167,3 +167,30 @@ foreach($c in $config.clusters)
   $ck | ConvertTo-Yaml | Out-File -NoNewLine -FilePath (Join-Path -Path $clusterDir -ChildPath "kustomization.yaml")
 
 }
+
+# Update Taskfile
+
+$local = $config.clusters.Where{ $_.Name -eq "local" }
+
+$mappings = foreach($p in $local.ports)
+  {
+    if($p -in (80,443) -and $local.apps -notcontains "metallb")
+    {
+      $x = $p + 30000
+    }
+    else 
+    {
+      $x = $p
+    }
+    "$($p):$($x)/$(if($config.ports.$p.protocol -eq "udp"){"udp"}else{"tcp"})"
+  }
+
+$replacement = [String]::Join(",",$mappings)
+
+$config.Port
+
+$replacement = "--exposed-ports ${replacement}"
+
+$taskFile = Join-Path $repoRoot "Taskfile.yml"
+
+(Get-Content $taskFile) -replace "--exposed-ports.+?$", $replacement | Set-Content $taskFile   
