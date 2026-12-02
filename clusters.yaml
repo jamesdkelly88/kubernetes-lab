@@ -11,6 +11,7 @@ clusters:
   - 80
   - 443
   - 5678
+  - 30001
 ports:
 - 53:
     name: dns
@@ -39,6 +40,11 @@ ports:
     tls: false
 - 5678:
     name: test
+    protocol: TCP
+    hostname: false
+    tls: false
+- 30001:
+    name: nodeport
     protocol: TCP
     hostname: false
     tls: false
