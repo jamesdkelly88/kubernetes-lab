@@ -142,7 +142,7 @@ foreach($c in $config.clusters)
     resources = @()
   }
 
-  $services = $c.apps | Sort-Object
+  $services = ($c.apps + $config.services.core) | Sort-Object
 
   if("*" -in $services)
   {
