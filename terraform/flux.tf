@@ -2,7 +2,7 @@ resource "helm_release" "flux" {
   name             = "flux"
   repository       = "https://fluxcd-community.github.io/helm-charts"
   chart            = "flux2"
-  version          = "2.18.3"
+  version          = "2.20.0"
   namespace        = "flux-system"
   create_namespace = true
   depends_on       = [time_sleep.wait_for_cluster]
