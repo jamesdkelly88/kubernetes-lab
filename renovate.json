@@ -6,6 +6,9 @@
     "baseBranchPatterns": [
         "talos"
     ],
+    "ignorePaths": [
+        "**/old/**"
+    ],
     "packageRules": [],
     "kubernetes": {
         "managerFilePatterns": [
