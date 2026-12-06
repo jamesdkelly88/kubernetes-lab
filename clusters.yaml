@@ -6,7 +6,8 @@ clusters:
   # - gateway
   # - gateway-api
   # - nginx-gateway-fabric
-  # - test-secret
+  - test-podinfo
+  - test-secret
   ports:
   - 80
   - 443
