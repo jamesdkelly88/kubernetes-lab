@@ -3,13 +3,13 @@
     "extends": [
         "config:recommended"
     ],
-    "baseBranches": [
+    "baseBranchPatterns": [
         "talos"
     ],
     "packageRules": [],
     "kubernetes": {
-        "fileMatch": [
-            "template/.+\\.yaml$"
+        "managerFilePatterns": [
+            "/template/.+\\.yaml$/"
         ]
     }
 }
