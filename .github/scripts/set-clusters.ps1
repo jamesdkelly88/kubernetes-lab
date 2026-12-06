@@ -161,6 +161,10 @@ foreach($c in $config.clusters)
     {
       $overlay = "${s}.yaml"
     }
+    if(-not (Test-Path "${repoRoot}/overlay/${overlay}"))
+    {
+      Write-Error "Overlay ${overlay} not found"
+    }
     $ck.resources += "../../overlay/${overlay}"
   }
 
