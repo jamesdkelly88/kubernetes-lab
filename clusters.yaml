@@ -4,7 +4,7 @@ clusters:
   apps:
   # - echo
   # - gateway
-  # - gateway-api
+  - gateway-api
   # - nginx-gateway-fabric
   - test-podinfo
   - test-secret

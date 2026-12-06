@@ -236,7 +236,7 @@ tasks:
       talosctl cluster create docker \
       --workers 0 \
       --config-patch @local/controlplane.patch.yaml \
-      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp \
+      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp
 
       NODE_IP=$(talosctl cluster show |
         awk '$2 == "controlplane" {print $3; exit}')

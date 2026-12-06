@@ -5,5 +5,6 @@ resources:
 - ../../overlay/cert-manager-ca.yaml
 - ../../overlay/external-secrets.yaml
 - ../../overlay/external-secrets-store.yaml
+- ../../overlay/gateway-api.yaml
 - ../../overlay/test-podinfo.yaml
 - ../../overlay/test-secret.yaml
