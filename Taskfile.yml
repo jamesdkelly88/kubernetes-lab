@@ -13,6 +13,9 @@ vars:
   WHITE: "\e[37m"
   YELLOW: "\e[33m"
   SPLITTER: "================================================================"
+  ENDPOINT:
+    sh: talosctl config info -o json | jq -r .endpoints[0]
+
 
 tasks:
   # task generic
@@ -152,6 +155,7 @@ tasks:
       vars:
         HOST: "{{ .HOST }}"
         FUNCTION: get secret -n {{ .NS }} {{ .SECRET }} -o jsonpath='{.data.{{ .KEY }}}' | base64 --decode
+    - echo ""
     desc: Get a value from a Kubernetes secret
     requires:
       vars: [ HOST, KEY, NS, SECRET ]
@@ -232,7 +236,7 @@ tasks:
       talosctl cluster create docker \
       --workers 0 \
       --config-patch @local/controlplane.patch.yaml \
-      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp
+      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp \
 
       NODE_IP=$(talosctl cluster show |
         awk '$2 == "controlplane" {print $3; exit}')
@@ -243,6 +247,9 @@ tasks:
       fi
 
       talosctl config node "$NODE_IP"
+
+      cp ~/.talos/config talosconfig/localhost
+      talosctl kubeconfig kubeconfig/localhost --merge=false --force
     desc: Create local Docker cluster
     silent: true
 
@@ -273,4 +280,18 @@ tasks:
     desc: Setup local Docker cluster without Terraform
     requires:
       vars: [ BW_K8S_TOKEN ]
+    silent: true
+
+  local-start:
+    aliases: 
+    - docker-start
+    cmd: docker start talos-default-controlplane-1
+    desc: Start local Docker cluster
+    silent: true
+
+  local-stop:
+    aliases: 
+    - docker-stop
+    cmd: docker stop talos-default-controlplane-1
+    desc: Stop local Docker cluster
     silent: true
