@@ -156,6 +156,11 @@ foreach($c in $config.clusters)
     {
       $overlay = "${s}/$($c.name).yaml"
     }
+    # Check for explicit base (edge case)
+    elseif (Test-Path "${repoRoot}/overlay/${s}/base.yaml")
+    {
+      $overlay = "${s}/base.yaml"
+    }
     # Use base
     else
     {
