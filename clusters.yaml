@@ -3,7 +3,7 @@ clusters:
   dns: jklocal.duckdns.org
   apps:
   # - echo
-  # - gateway
+  - gateway
   - gateway-api
   - nginx-gateway-fabric
   - test-podinfo
