@@ -14,5 +14,19 @@
         "managerFilePatterns": [
             "/template/.+\\.yaml$/"
         ]
-    }
+    },
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Update Kubernetes Gateway API releases",
+            "managerFilePatterns": [
+                "**/template/gateway-api/base/kustomization.yaml"
+            ],
+            "matchStrings": [
+                "https://github\\.com/(?<depName>kubernetes-sigs/gateway-api)/releases/download/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/standard-install\\.yaml"
+            ],
+            "datasourceTemplate": "github-releases",
+            "versioningTemplate": "semver"
+        }
+    ]
 }
