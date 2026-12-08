@@ -12,13 +12,12 @@
     "packageRules": [],
     "flux": {
         "managerFilePatterns": [
-            "template/**/*.yaml",
-            "template/**/*.yml"
+            "template/**/*.yaml"
         ]
     },
     "kubernetes": {
         "managerFilePatterns": [
-            "/template/.+\\.yaml$/"
+            "template/**/*.yaml"
         ]
     },
     "customManagers": [
