@@ -5,14 +5,4 @@ resources:
 - ../base
 patches:
 - path: certificate-patch.yaml
-  target:
-    group: external-secrets.io
-    version: v1
-    kind: ExternalSecret
-    name: duckdns-cert
 - path: listeners-patch.yaml
-  target:
-    group: gateway.networking.k8s.io
-    version: v1
-    kind: Gateway
-    name: gateway

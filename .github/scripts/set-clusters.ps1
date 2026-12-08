@@ -22,6 +22,8 @@ foreach($c in $config.clusters)
   {
     $port = $config.ports.$p
 
+    if($p -ge 30000 -and $p -le 32767) { continue } # exclude node ports from gateway
+
     $l = [ordered]@{
       name = $port.name
       port = $p
@@ -49,28 +51,48 @@ foreach($c in $config.clusters)
       })
     }
 
-    $p = [ordered]@{
-      op = "add"
-      path = "/spec/listeners/-"
-      value = $l
-    }
-
-    $listeners += $p
+    $listeners += $l
   }
-  $listeners | ConvertTo-Yaml | Out-File -NoNewLine -FilePath (Join-Path -Path $gatewayDir -ChildPath "listeners-patch.yaml")
-  
-  @(
-    [ordered]@{
-      op = "replace"
-      path = "/spec/data/0/remoteRef/key"
-      value = "tls/$($zone.split(".")[0])/cert"
-    },
-    [ordered]@{
-      op = "replace"
-      path = "/spec/data/1/remoteRef/key"
-      value = "tls/$($zone.split(".")[0])/key"
+
+  [ordered]@{
+    apiVersion = "gateway.networking.k8s.io/v1"
+    kind = "Gateway"
+    metadata = [ordered]@{
+      name = "gateway"
+      namespace = "nginx-gateway"
     }
-  ) | ConvertTo-Yaml | Out-File -NoNewLine -FilePath (Join-Path -Path $gatewayDir -ChildPath "certificate-patch.yaml")
+    spec = @{
+      listeners = $listeners
+    }
+  } | ConvertTo-Yaml | Out-File -NoNewLine -FilePath (Join-Path -Path $gatewayDir -ChildPath "listeners-patch.yaml")
+  
+
+  [ordered]@{
+    apiVersion = "external-secrets.io/v1"
+    kind = "ExternalSecret"
+    metadata = [ordered]@{
+      name = "duckdns-cert"
+      namespace = "nginx-gateway"
+    }
+    spec = [ordered]@{
+      data = @(
+        [ordered]@{
+          secretKey = "tls.crt"
+          remoteRef = [ordered]@{
+            key = "tls/$($zone.split(".")[0])/cert"
+            decodingStrategy = "Base64"
+          }
+        },
+        [ordered]@{
+          secretKey = "tls.key"
+          remoteRef = [ordered]@{
+            key = "tls/$($zone.split(".")[0])/key"
+            decodingStrategy = "Base64"
+          }
+        }
+      )
+    }
+  } | ConvertTo-Yaml | Out-File -NoNewLine -FilePath (Join-Path -Path $gatewayDir -ChildPath "certificate-patch.yaml")
 
   $k = [ordered]@{
     apiVersion = "kustomize.config.k8s.io/v1beta1"
@@ -78,24 +100,8 @@ foreach($c in $config.clusters)
     namespace = "nginx-gateway"
     resources = @("../base")
     patches = @(
-      [ordered]@{
-        path = "certificate-patch.yaml"
-        target = [ordered]@{
-          group = "external-secrets.io"
-          version = "v1"
-          kind = "ExternalSecret"
-          name = "duckdns-cert"
-        }
-      },
-      [ordered]@{
-        path = "listeners-patch.yaml"
-        target = [ordered]@{
-          group = "gateway.networking.k8s.io"
-          version = "v1"
-          kind = "Gateway"
-          name = "gateway"
-        }
-      }
+      @{path = "certificate-patch.yaml"},
+      @{path = "listeners-patch.yaml"}
     )
   } 
 

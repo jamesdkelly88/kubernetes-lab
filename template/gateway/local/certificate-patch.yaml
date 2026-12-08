@@ -1,6 +1,15 @@
-- op: replace
-  path: /spec/data/0/remoteRef/key
-  value: tls/jklocal/cert
-- op: replace
-  path: /spec/data/1/remoteRef/key
-  value: tls/jklocal/key
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: duckdns-cert
+  namespace: nginx-gateway
+spec:
+  data:
+  - secretKey: tls.crt
+    remoteRef:
+      key: tls/jklocal/cert
+      decodingStrategy: Base64
+  - secretKey: tls.key
+    remoteRef:
+      key: tls/jklocal/key
+      decodingStrategy: Base64
