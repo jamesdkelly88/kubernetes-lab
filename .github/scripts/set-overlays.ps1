@@ -15,6 +15,7 @@ function Set-Overlay($Name, $Layer, $FilePath){
   else
   {
     Write-Information "${FilePath} not found, creating"
+    New-Item -ItemType Directory -Path (Split-Path $FilePath -Parent) -ErrorAction SilentlyContinue | Out-Null
     [ordered]@{
       apiVersion = "kustomize.toolkit.fluxcd.io/v1"
       kind = "Kustomization"
