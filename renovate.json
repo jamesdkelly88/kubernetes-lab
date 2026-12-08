@@ -10,6 +10,12 @@
         "**/old/**"
     ],
     "packageRules": [],
+    "flux": {
+        "managerFilePatterns": [
+            "template/**/*.yaml",
+            "template/**/*.yml"
+        ]
+    },
     "kubernetes": {
         "managerFilePatterns": [
             "/template/.+\\.yaml$/"
