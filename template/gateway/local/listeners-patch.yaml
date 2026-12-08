@@ -1,17 +1,18 @@
-- op: add
-  path: /spec/listeners/-
-  value:
-    name: http
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gateway
+  namespace: nginx-gateway
+spec:
+  listeners:
+  - name: http
     port: 80
     protocol: HTTP
     allowedRoutes:
       namespaces:
         from: All
     hostname: '*.jklocal.duckdns.org'
-- op: add
-  path: /spec/listeners/-
-  value:
-    name: https
+  - name: https
     port: 443
     protocol: HTTPS
     allowedRoutes:
@@ -23,20 +24,8 @@
       - kind: Secret
         group: ""
         name: duckdns-cert
-- op: add
-  path: /spec/listeners/-
-  value:
-    name: test
+  - name: test
     port: 5678
-    protocol: TCP
-    allowedRoutes:
-      namespaces:
-        from: All
-- op: add
-  path: /spec/listeners/-
-  value:
-    name: nodeport
-    port: 30001
     protocol: TCP
     allowedRoutes:
       namespaces:
