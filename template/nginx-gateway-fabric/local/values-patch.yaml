@@ -1,0 +1,15 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nginx-gateway-fabric
+  namespace: nginx-gateway
+spec:
+  values:
+    nginx:
+      service:
+        type: NodePort
+        nodePorts:
+          - port: 30080
+            listenerPort: 80
+          - port: 30443
+            listenerPort: 443

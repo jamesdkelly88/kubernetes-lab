@@ -5,7 +5,7 @@ clusters:
   # - echo
   # - gateway
   - gateway-api
-  # - nginx-gateway-fabric
+  - nginx-gateway-fabric
   - test-podinfo
   - test-secret
   ports:
