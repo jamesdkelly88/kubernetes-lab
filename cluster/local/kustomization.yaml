@@ -7,6 +7,7 @@ resources:
 - ../../overlay/external-secrets-store.yaml
 - ../../overlay/gateway/local.yaml
 - ../../overlay/gateway-api.yaml
+- ../../overlay/kubetail/local.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml
 - ../../overlay/test-podinfo.yaml
 - ../../overlay/test-secret.yaml
