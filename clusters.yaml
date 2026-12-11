@@ -5,6 +5,7 @@ clusters:
   # - echo
   - gateway
   - gateway-api
+  - kubetail
   - nginx-gateway-fabric
   - test-podinfo
   - test-secret
