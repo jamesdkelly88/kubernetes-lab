@@ -1,0 +1,12 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kubetail
+  namespace: kubetail
+spec:
+  values:
+    kubetail:
+      dashboard:
+        runtimeConfig:
+          allowedOrigins:
+            - https://kubetail.jklocal.duckdns.org
