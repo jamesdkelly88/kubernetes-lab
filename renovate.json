@@ -20,6 +20,14 @@
             "template/**/*.yaml"
         ]
     },
+    "customDatasources": {
+        "artifacthub-headlamp": {
+            "defaultRegistryUrlTemplate": "https://artifacthub.io/api/v1/packages/headlamp/headlamp-plugins/headlamp_flux",
+            "transformTemplates": [
+                "{\"releases\": $map(available_versions, function($v) { {\"version\": $v.version} })}"
+            ]
+        }
+    },
     "customManagers": [
         {
             "customType": "regex",
@@ -35,16 +43,15 @@
         },
         {
             "customType": "regex",
-            "description": "Update Headlamp Flux plugin",
+            "description": "Update Headlamp Flux plugin from Artifact Hub",
             "managerFilePatterns": [
                 "template/headlamp/base/release.yaml"
             ],
             "matchStrings": [
                 "(?ms)name:\\s*headlamp_flux\\s+source:\\s*https://artifacthub\\.io/packages/headlamp/headlamp-plugins/headlamp_flux\\s+version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"
             ],
-            "depNameTemplate": "headlamp-k8s/plugins",
-            "datasourceTemplate": "github-releases",
-            "extractVersionTemplate": "^flux-(?<version>.*)$",
+            "depNameTemplate": "headlamp_flux",
+            "datasourceTemplate": "custom.artifacthub-headlamp",
             "versioningTemplate": "semver"
         }
     ]
