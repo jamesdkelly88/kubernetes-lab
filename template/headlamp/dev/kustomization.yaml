@@ -6,8 +6,3 @@ resources:
 
 patches:
 - path: httproute-patch.yaml
-  target:
-    group: gateway.networking.k8s.io
-    version: v1
-    kind: HTTPRoute
-    name: headlamp
