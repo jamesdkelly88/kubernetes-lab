@@ -21,11 +21,12 @@
         ]
     },
     "customDatasources": {
-        "artifacthub-headlamp": {
-            "defaultRegistryUrlTemplate": "https://artifacthub.io/api/v1/packages/headlamp/headlamp-plugins/{{packageName}}",
-            "transformTemplates": [
-                "{\"releases\": $map(available_versions, function($v) { {\"version\": $v.version} })}"
-            ]
+        "customDatasources": {
+            "artifacthub": {
+                "transformTemplates": [
+                    "{\"releases\": $map(available_versions, function($v) { {\"version\": $v.version} })}"
+                ]
+            }
         }
     },
     "customManagers": [
@@ -48,9 +49,10 @@
                 "template/headlamp/base/release.yaml"
             ],
             "matchStrings": [
-                "(?ms)name:\\s*(?<depName>headlamp_[^\\s]+)\\s+source:\\s*https://artifacthub\\.io/packages/headlamp/headlamp-plugins/(?<packageName>[^\\s]+)\\s+version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+                "(?ms)name:\\s*(?<depName>[^\\s]+)\\s+source:\\s*https://artifacthub\\.io/packages/(?<repoKind>[^/\\s]+)/(?<repository>[^/\\s]+)/(?<packageName>[^/\\s]+)\\s+version:\\s*(?<currentValue>[^\\s]+)"
             ],
-            "datasourceTemplate": "custom.artifacthub-headlamp",
+            "registryUrlTemplate": "https://artifacthub.io/api/v1/packages/{{{repoKind}}}/{{{repository}}}/{{{packageName}}}",
+            "datasourceTemplate": "custom.artifacthub",
             "versioningTemplate": "semver"
         }
     ]
