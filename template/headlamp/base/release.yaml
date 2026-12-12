@@ -32,6 +32,9 @@ spec:
           - name: headlamp_cert-manager
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_cert-manager
             version: 0.1.1
+          - name: external-secrets-operator
+            source: https://artifacthub.io/packages/headlamp/external-secrets-operator-headlamp-plugin/external-secrets-operator
+            version: 0.1.0-beta7
           - name: headlamp_flux
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
             version: 0.7.0
