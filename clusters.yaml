@@ -2,9 +2,9 @@ clusters:
 - name: local
   dns: jklocal.duckdns.org
   apps:
-  # - echo
   - gateway
   - gateway-api
+  - headlamp
   - kubetail
   - nginx-gateway-fabric
   - test-podinfo
