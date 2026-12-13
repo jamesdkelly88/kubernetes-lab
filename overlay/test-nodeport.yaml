@@ -10,6 +10,6 @@ spec:
   sourceRef:
     kind: GitRepository
     name: github
-  path: ./template/test-podinfo/base
+  path: ./template/test-nodeport/base
   prune: true
   wait: true

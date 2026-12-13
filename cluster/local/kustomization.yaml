@@ -10,5 +10,5 @@ resources:
 - ../../overlay/headlamp/local.yaml
 - ../../overlay/kubetail/local.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml
-- ../../overlay/test-podinfo.yaml
+- ../../overlay/test-nodeport.yaml
 - ../../overlay/test-secret.yaml
