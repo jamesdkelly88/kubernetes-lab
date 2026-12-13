@@ -9,6 +9,7 @@ resources:
 - ../../overlay/gateway-api.yaml
 - ../../overlay/headlamp/local.yaml
 - ../../overlay/kubetail/local.yaml
+- ../../overlay/local-path-provisioner.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml
 - ../../overlay/test-nodeport.yaml
 - ../../overlay/test-secret.yaml

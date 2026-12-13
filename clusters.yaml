@@ -6,6 +6,7 @@ clusters:
   - gateway-api
   - headlamp
   - kubetail
+  - local-path-provisioner
   - nginx-gateway-fabric
   - test-nodeport
 #   - test-pvc
