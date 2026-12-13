@@ -4,6 +4,14 @@ kind: Kustomization
 resources:
 - ../base/
 
+configMapGenerator:
+- name: homepage-config
+  namespace: homepage
+  behavior: merge
+  files:
+  - files/bookmarks.yaml
+  - files/widgets.yaml
+  
 patches:
 - path: allowed-hosts-patch.yaml
   target:
@@ -11,8 +19,3 @@ patches:
     kind: Deployment
     name: homepage
 - path: httproute-patch.yaml
-  target:
-    group: gateway.networking.k8s.io
-    version: v1
-    kind: HTTPRoute
-    name: homepage

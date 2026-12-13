@@ -8,8 +8,10 @@ resources:
 - ../../overlay/gateway/local.yaml
 - ../../overlay/gateway-api.yaml
 - ../../overlay/headlamp/local.yaml
+- ../../overlay/homepage/local.yaml
 - ../../overlay/kubetail/local.yaml
 - ../../overlay/local-path-provisioner.yaml
+- ../../overlay/metrics-server.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml
 - ../../overlay/test-nodeport.yaml
 - ../../overlay/test-pvc.yaml

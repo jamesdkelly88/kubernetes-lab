@@ -1,0 +1,22 @@
+- logo:
+- greeting:
+    text_size: xl
+    text: Local Homepage
+- resources:
+    backend: resources
+    expanded: true
+    cpu: true
+    memory: true
+    network: default
+- openmeteo:
+    label: Sheffield
+    latitude: 53.3667181
+    longitude: -1.4052079
+    timezone: Europe/London
+    units: metric
+    cache: 15
+    format:
+      maximumFractionDigits: 0
+- search:
+    provider: duckduckgo
+    target: _blank

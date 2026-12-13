@@ -4,13 +4,13 @@ namespace: homepage
 
 resources:
   - namespace.yaml
-  - serviceaccount.yaml
-  - secret.yaml
   - clusterrole.yaml
   - clusterrolebinding.yaml
   - deployment.yaml
-  - service.yaml
   - httproute.yaml
+  - secret.yaml
+  - service.yaml
+  - serviceaccount.yaml
 
 configMapGenerator:
 - name: homepage-config

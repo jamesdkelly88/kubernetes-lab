@@ -13,3 +13,5 @@ spec:
   path: ./template/headlamp/local
   prune: true
   wait: true
+  dependsOn:
+  - name: gateway

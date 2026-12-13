@@ -5,8 +5,10 @@ clusters:
   - gateway
   - gateway-api
   - headlamp
+  - homepage
   - kubetail
   - local-path-provisioner
+  - metrics-server
   - nginx-gateway-fabric
   - test-nodeport
   - test-pvc

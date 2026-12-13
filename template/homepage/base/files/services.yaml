@@ -1,0 +1,6 @@
+- Containers:
+    - PodInfo:
+        description: NodePort test
+        href: http://jklocal.duckdns.org:30001
+        icon: https://raw.githubusercontent.com/stefanprodan/podinfo/refs/heads/master/ui/assets/favicon.png
+        weight: 0

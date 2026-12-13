@@ -2,6 +2,12 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: kubetail
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/description: Log viewer
+    gethomepage.dev/group: Containers
+    gethomepage.dev/icon: kubetail
+    gethomepage.dev/name: Kubetail
 spec:
   parentRefs:
   - name: gateway

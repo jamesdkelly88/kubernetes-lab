@@ -1,0 +1,4 @@
+layout:
+  Containers:
+    style: row
+    columns: 4
