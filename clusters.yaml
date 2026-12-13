@@ -9,7 +9,7 @@ clusters:
   - local-path-provisioner
   - nginx-gateway-fabric
   - test-nodeport
-#   - test-pvc
+  - test-pvc
   - test-secret
   ports:
   - 80

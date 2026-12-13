@@ -12,4 +12,5 @@ resources:
 - ../../overlay/local-path-provisioner.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml
 - ../../overlay/test-nodeport.yaml
+- ../../overlay/test-pvc.yaml
 - ../../overlay/test-secret.yaml
