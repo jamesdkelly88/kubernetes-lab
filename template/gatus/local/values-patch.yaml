@@ -1,0 +1,64 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gatus
+  namespace: gatus
+spec:
+  values:
+    gateway:
+      route:
+        hosts: ["gatus.jklocal.duckdns.org"]
+    config:
+      ui:
+        dashboard-subheading: Local environment
+      announcements:
+      - timestamp: 2026-12-16T20:00:00Z
+        type: information
+        message: This is the test
+      endpoints:
+      - name: DuckDNS
+        group: DNS
+        url: "1.1.1.1"
+        dns:
+          query-name: "jklocal.duckdns.org"
+          query-type: "A"
+        conditions:
+        - "[DNS_RCODE] == NOERROR" 
+        - "[BODY] == 127.0.0.1"  
+        alerts:
+        - type: slack
+      - name: Headlamp
+        group: Internal
+        url: http://headlamp.kube-system.svc.cluster.local
+        conditions:
+        - '[STATUS] == 200'
+        alerts:
+        - type: slack
+      - name: Homepage
+        group: Internal
+        url: http://homepage.homepage.svc.cluster.local:3000/api/healthcheck
+        conditions:
+        - '[STATUS] == 200'
+        alerts:
+        - type: slack
+      - name: Kubetail
+        group: Internal
+        url: http://kubetail-dashboard.kubetail.svc.cluster.local:8080/healthz
+        conditions:
+        - '[STATUS] == 200'
+        alerts:
+        - type: slack
+      - name: NGINX Gateway
+        group: Internal
+        url: http://gateway-nginx.nginx-gateway.svc.cluster.local:80/
+        conditions:
+        - '[STATUS] != 000'
+        alerts:
+        - type: slack
+      - name: Pi-hole
+        group: External
+        url: http://pi.hole:8080/admin
+        conditions:
+        - '[STATUS] == 200'
+        alerts:
+        - type: slack

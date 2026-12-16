@@ -4,6 +4,7 @@ clusters:
   apps:
   - gateway
   - gateway-api
+  - gatus
   - headlamp
   - homepage
   - kubetail
