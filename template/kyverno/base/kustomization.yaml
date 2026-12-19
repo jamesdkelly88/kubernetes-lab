@@ -6,3 +6,4 @@ resources:
   - namespace.yaml
   - repository.yaml
   - release.yaml
+  - policies/require-pod-security-labels.yaml

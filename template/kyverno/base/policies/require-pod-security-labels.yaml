@@ -1,0 +1,37 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-pod-security-labels
+spec:
+  evaluation:
+    background:
+      enabled: true
+  validationActions:
+    - Audit
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - namespaces
+  validations:
+    - expression: >-
+        [
+          'pod-security.kubernetes.io/enforce',
+          'pod-security.kubernetes.io/audit',
+          'pod-security.kubernetes.io/warn'
+        ].all(label,
+          has(object.metadata.labels) &&
+          label in object.metadata.labels &&
+          object.metadata.labels[label] in
+            ['privileged', 'baseline', 'restricted']
+        )
+      message: >-
+        All three Pod Security Admission labels (enforce, audit, warn)
+        must be present and have a valid value:
+        privileged, baseline, or restricted.
