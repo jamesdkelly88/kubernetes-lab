@@ -4,15 +4,13 @@ metadata:
   name: enforce-namespace-pod-security-level
 spec:
   validationActions:
-    - Deny
-
+    - Audit
   matchConstraints:
     resourceRules:
       - apiGroups: [""]
         apiVersions: ["v1"]
         resources: ["namespaces"]
         operations: ["CREATE", "UPDATE"]
-
   validations:
     - expression: >-
         [
