@@ -1,0 +1,16 @@
+apiVersion: policies.kyverno.io/v1
+kind: PolicyException
+metadata:
+  name: allow-privileged-namespaces
+  namespace: kyverno
+spec:
+  policyRefs:
+    - name: enforce-namespace-pod-security-level
+      kind: ValidatingPolicy
+
+  allowedValues:
+    - privileged
+
+  matchConditions:
+    - name: legacy-namespace
+      expression: object.metadata.name in ['kube-system']

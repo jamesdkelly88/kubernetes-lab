@@ -1,0 +1,30 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: enforce-namespace-pod-security-level
+spec:
+  validationActions:
+    - Deny
+
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        resources: ["namespaces"]
+        operations: ["CREATE", "UPDATE"]
+
+  validations:
+    - expression: >-
+        [
+          'pod-security.kubernetes.io/enforce',
+          'pod-security.kubernetes.io/audit',
+          'pod-security.kubernetes.io/warn'
+        ].all(label,
+          !has(object.metadata.labels) ||
+          !(label in object.metadata.labels) ||
+          object.metadata.labels[label] in
+            (['restricted'] + exceptions.allowedValues)
+        )
+      message: >-
+        Pod Security Admission labels must use restricted
+        unless an approved exception exists.

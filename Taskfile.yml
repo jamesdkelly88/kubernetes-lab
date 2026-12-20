@@ -139,6 +139,16 @@ tasks:
     requires:
       vars: [ HOST ]
     silent: true
+  pod-security:
+    cmds:
+    - task: kubectl
+      vars:
+        HOST: "{{ .HOST }}"
+        FUNCTION: "label --dry-run=server --overwrite namespace {{ .NS }} pod-security.kubernetes.io/enforce={{ .LEVEL }}"
+    desc: Check namespace compatible with security level
+    requires:
+      vars: [ HOST, NS, LEVEL ]
+    silent: true
   reboot:
     cmds:
     - task: talosctl

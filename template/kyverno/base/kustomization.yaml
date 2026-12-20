@@ -6,4 +6,11 @@ resources:
   - namespace.yaml
   - repository.yaml
   - release.yaml
+  # policies
+  - policies/disallow-default-namespace.yaml
+  - policies/enforce-namespace-pod-security-level.yaml
   - policies/require-pod-security-labels.yaml
+  - https://raw.githubusercontent.com/kyverno/policies/main/best-practices-vpol/check-deprecated-apis/check-deprecated-apis.yaml
+  # exceptions
+  - exceptions/allow-baseline-namespaces.yaml
+  - exceptions/allow-privileged-namespaces.yaml

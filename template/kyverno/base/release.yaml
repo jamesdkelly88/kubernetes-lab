@@ -14,3 +14,17 @@ spec:
         name: kyverno
         namespace: kyverno
       interval: 12h
+  values:
+    features:
+      policyExceptions:
+        enabled: true
+        namespace: kyverno
+    admissionController:
+      replicas : 1
+      container:
+        resources:
+          requests:
+            cpu: 250m
+            memory: 128Mi
+          limits:
+            memory: 1Gi
