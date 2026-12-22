@@ -11,8 +11,6 @@ resources:
 - ../../overlay/headlamp/local.yaml
 - ../../overlay/homepage/local.yaml
 - ../../overlay/kubetail/local.yaml
-- ../../overlay/kyverno.yaml
-# - ../../overlay/kyverno-policies.yaml
 - ../../overlay/local-path-provisioner.yaml
 - ../../overlay/metrics-server.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml

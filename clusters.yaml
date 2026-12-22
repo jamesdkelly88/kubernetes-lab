@@ -8,8 +8,6 @@ clusters:
   - headlamp
   - homepage
   - kubetail
-  - kyverno
-  - kyverno-policies
   - local-path-provisioner
   - metrics-server
   - nginx-gateway-fabric

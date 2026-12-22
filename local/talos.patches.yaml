@@ -13,3 +13,7 @@ labels:
 apiVersion: v1alpha1
 kind: KubeProxyConfig
 mode: iptables
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+kubeNetworkPoliciesEnabled: true

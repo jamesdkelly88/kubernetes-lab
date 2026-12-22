@@ -3,6 +3,11 @@ kind: Kustomization
 namespace: kyverno
 
 resources:
-  - namespace.yaml
-  - repository.yaml
-  - release.yaml
+- namespace.yaml
+# crds
+- https://raw.githubusercontent.com/kyverno/kyverno/refs/tags/v1.20.0/config/crds/policies.kyverno.io/policies.kyverno.io_validatingpolicies.yaml
+# policies
+# - https://raw.githubusercontent.com/kyverno/policies/main/best-practices-vpol/check-deprecated-apis/check-deprecated-apis.yaml
+# exceptions
+# cronjob
+

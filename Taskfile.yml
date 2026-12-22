@@ -74,6 +74,13 @@ tasks:
       vars: [ HOST, FUNCTION ]
     silent: true
 
+  kyverno:
+    cmd: echo "TODO"
+    description: Run Kyverno policy assessment against cluster
+    requires:
+      vars: [ HOST ]
+    silent: true
+
   tools:
     cmds:
     - echo "{{ .SPLITTER }}"
@@ -247,8 +254,8 @@ tasks:
 
       talosctl cluster create docker \
       --workers 0 \
-      --config-patch @local/controlplane.patch.yaml \
-      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp \
+      --config-patch @local/talos.patches.yaml \
+      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp
       --mount type=bind,source=$HOME/talos-storage,target=/var/mnt/storage
 
       docker update --restart unless-stopped talos-default-controlplane-1

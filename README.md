@@ -13,8 +13,11 @@
   - [To use kubectl](#to-use-kubectl)
   - [To use talosctl](#to-use-talosctl)
   - [To use helm cli](#to-use-helm-cli)
-    - [Upgrading](#upgrading)
+  - [To use kyverno cli](#to-use-kyverno-cli)
+  - [Upgrading](#upgrading)
   - [Useful commands](#useful-commands)
+    - [Tool installs](#tool-installs)
+      - [kyverno cli](#kyverno-cli)
   - [Hints and Tips](#hints-and-tips)
   - [Local cluster in Docker](#local-cluster-in-docker)
 
@@ -185,7 +188,13 @@ The example above performs a manual install of Flux if the terraform fails. This
 terraform import helm_release.flux flux-system/flux
 ```
 
-### Upgrading
+## To use kyverno cli
+
+```sh
+TODO:
+```
+
+## Upgrading
 
 - Check the [compatibility matrix](https://docs.siderolabs.com/talos/latest/getting-started/support-matrix)
 - Upgrade Talos - [available versions](https://github.com/siderolabs/talos/releases)
@@ -202,6 +211,19 @@ talosctl upgrade-k8s --to 1.x.y
 - Get ports that are being listened to by deployment: `kubectl -n <namespace> exec deploy/<name> -- ss -tlnp`
 - Test MetalLB L2 advertisement: `sudo arping -I <local-interface> <vip>`
 
+### Tool installs
+
+#### kyverno cli
+
+```sh
+KYVERNO_VERSION=v1.20.0
+cd /tmp
+curl -LO https://github.com/kyverno/kyverno/releases/download/${KYVERNO_VERSION}/kyverno-cli_${KYVERNO_VERSION}_linux_x86_64.tar.gz
+tar -xvf kyverno-cli_${KYVERNO_VERSION}_linux_x86_64.tar.gz
+sudo cp kyverno /usr/local/bin/
+kyverno version
+```
+
 ## Hints and Tips
 
 - To reattach a Longhorn PV after it is released:
@@ -213,7 +235,7 @@ talosctl upgrade-k8s --to 1.x.y
 - make sure all tools are installed (`task tools`)
 - create the local cluster with talosctl and update node config (`task local-up`)
 - check that kubectl can connect (`kubectl get nodes`)
-- perform the bootstrapping that Terraform would do (`task local-bootstrap CLUSTER=<cluster>`)
+- perform the bootstrapping that Terraform would do (`task local-bootstrap`)
 
 If DNS doesn't work, then check the kernel module `br_netfilter`:
 - `lsmod | grep br_netfilter`
