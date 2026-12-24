@@ -49,3 +49,6 @@ talosconfig/
 
 # test folder
 test/
+
+# temp files
+*.tmp*

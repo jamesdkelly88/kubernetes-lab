@@ -59,7 +59,7 @@ tasks:
   # cli tools
   kubectl:
     cmd: kubectl --kubeconfig=kubeconfig/{{ .HOST }} {{ .FUNCTION }}
-    # internal: true
+    internal: true
     preconditions:
       - test -f kubeconfig/{{ .HOST }}
     requires:
@@ -67,18 +67,19 @@ tasks:
     silent: true
   talosctl:
     cmd: talosctl -e {{ .HOST }} -n {{ .HOST }} --talosconfig talosconfig/{{ .HOST }} {{ .FUNCTION }}
-    # internal: true
+    internal: true
     preconditions:
       - test -f talosconfig/{{ .HOST }}
     requires:
       vars: [ HOST, FUNCTION ]
     silent: true
-
   kyverno:
-    cmd: echo "TODO"
-    description: Run Kyverno policy assessment against cluster
+    cmd: kyverno --kubeconfig=kubeconfig/{{ .HOST }} {{ .FUNCTION }} {{ .OUTPUT }} || true
+    internal: true
+    preconditions:
+      - test -f kubeconfig/{{ .HOST }}
     requires:
-      vars: [ HOST ]
+      vars: [ HOST, FUNCTION ]
     silent: true
 
   tools:
@@ -94,9 +95,13 @@ tasks:
     - echo "{{ .SPLITTER }}"
     - helm version || echo -e "{{ .RED }}helm not installed{{ .RESET }}"
     - echo "{{ .SPLITTER }}"
+    - kyverno version || echo -e "{{ .RED }}kyverno not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
     - terraform version || echo -e "{{ .RED }}terraform not installed{{ .RESET }}"
     - echo "{{ .SPLITTER }}"
     - tflint -v || echo -e "{{ .RED }}tflint not installed{{ .RESET }}"
+    - echo "{{ .SPLITTER }}"
+    - yq --version || echo -e "{{ .RED }}yq not installed{{ .RESET }}"
     - echo "{{ .SPLITTER }}"
     description: Check installed tools
     silent: true
@@ -155,6 +160,28 @@ tasks:
     desc: Check namespace compatible with security level
     requires:
       vars: [ HOST, NS, LEVEL ]
+    silent: true
+  policies:
+    aliases:
+    - kyverno-policies 
+    cmds:
+    - rm policies.tmp.yaml reports.tmp.yaml
+    - task: kubectl
+      vars:
+        HOST: "{{ .HOST }}"
+        FUNCTION: get validatingpolicy -n kyverno -o yaml | yq '.items[]' -y > policies.tmp.yaml
+    - task: kyverno
+      vars:
+        HOST: "{{ .HOST }}"
+        FUNCTION: "apply --cluster --policy-report policies.tmp.yaml"
+        OUTPUT: "> reports.tmp.yaml"
+    - task: kubectl
+      vars:
+        HOST: "{{ .HOST }}"
+        FUNCTION: apply -f reports.tmp.yaml
+    description: Run Kyverno policy assessment against cluster
+    requires:
+      vars: [ HOST ]
     silent: true
   reboot:
     cmds:

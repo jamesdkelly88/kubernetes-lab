@@ -15,4 +15,4 @@ spec:
   wait: true
   dependsOn:
   - name: nginx-gateway-fabric
-  - name: external-secrets-store
+  # - name: external-secrets-store

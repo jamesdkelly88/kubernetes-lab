@@ -11,9 +11,11 @@ resources:
 - ../../overlay/headlamp/local.yaml
 - ../../overlay/homepage/local.yaml
 - ../../overlay/kubetail/local.yaml
+- ../../overlay/kyverno.yaml
 - ../../overlay/local-path-provisioner.yaml
 - ../../overlay/metrics-server.yaml
 - ../../overlay/nginx-gateway-fabric/local.yaml
+- ../../overlay/policy-reporter/local.yaml
 - ../../overlay/test-nodeport.yaml
 - ../../overlay/test-pvc.yaml
 - ../../overlay/test-secret.yaml
