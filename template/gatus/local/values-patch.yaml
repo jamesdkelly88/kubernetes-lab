@@ -62,3 +62,10 @@ spec:
         - '[STATUS] == 200'
         alerts:
         - type: slack
+      - name: Policy Reporter
+        group: Internal
+        url: http://policy-reporter-ui.policy-reporter.svc.cluster.local:8080/healthz
+        conditions:
+        - '[STATUS] == 200'
+        alerts:
+        - type: slack
