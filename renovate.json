@@ -23,8 +23,8 @@
     "customDatasources": {
         "artifacthub": {
             "transformTemplates": [
-                "{\"releases\": $map(available_versions, function($v) { {\"version\": $v.version} })}"
-            ]
+    "{\"releases\": available_versions.{\"version\": version}[]}"
+    ]
         }
     },
     "customManagers": [
