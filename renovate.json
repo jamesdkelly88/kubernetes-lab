@@ -21,12 +21,10 @@
         ]
     },
     "customDatasources": {
-        "customDatasources": {
-            "artifacthub": {
-                "transformTemplates": [
-                    "{\"releases\": $map(available_versions, function($v) { {\"version\": $v.version} })}"
-                ]
-            }
+        "artifacthub": {
+            "transformTemplates": [
+                "{\"releases\": $map(available_versions, function($v) { {\"version\": $v.version} })}"
+            ]
         }
     },
     "customManagers": [
