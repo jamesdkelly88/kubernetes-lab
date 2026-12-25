@@ -283,7 +283,7 @@ tasks:
       --workers 0 \
       --memory-controlplanes 4GiB \
       --config-patch @local/talos.patches.yaml \
-      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp
+      --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp \
       --mount type=bind,source=$HOME/talos-storage,target=/var/mnt/storage
 
       docker update --restart unless-stopped talos-default-controlplane-1
