@@ -178,7 +178,7 @@ tasks:
     - task: kubectl
       vars:
         HOST: "{{ .HOST }}"
-        FUNCTION: apply -f reports.tmp.yaml
+        FUNCTION: apply -f reports.tmp.yaml --server-side=true
     description: Run Kyverno policy assessment against cluster
     requires:
       vars: [ HOST ]
@@ -281,6 +281,7 @@ tasks:
 
       talosctl cluster create docker \
       --workers 0 \
+      --memory-controlplanes 4GiB \
       --config-patch @local/talos.patches.yaml \
       --exposed-ports 80:30080/tcp,443:30443/tcp,5678:5678/tcp,30001:30001/tcp
       --mount type=bind,source=$HOME/talos-storage,target=/var/mnt/storage
