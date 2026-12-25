@@ -37,7 +37,7 @@ spec:
             version: 0.1.0-beta7
           - name: headlamp_flux
             source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_flux
-            version: 0.7.0
+            version: 0.8.0
           # - name: kyverno
           #   source: https://artifacthub.io/packages/headlamp/headlamp-plugins/headlamp_kyverno
           #   version: 0.1.0
