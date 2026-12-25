@@ -13,6 +13,3 @@ spec:
   path: ./template/homepage/local
   prune: true
   wait: true
-  dependsOn:
-  - name: gateway
-  - name: metrics-server

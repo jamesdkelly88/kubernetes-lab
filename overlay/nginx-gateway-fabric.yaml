@@ -13,5 +13,3 @@ spec:
   path: ./template/nginx-gateway-fabric/base
   prune: true
   wait: true
-  dependsOn:
-  - name: metallb
